@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helmsburg Regional Sewer District</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --text-primary: #1a1a18;
+      --text-secondary: #4a4a46;
+      --text-tertiary: #888780;
+      --border: #d3d1c7;
+      --border-light: #e8e6e0;
+      --bg: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-muted: #f1efe8;
+      --green: #3b6d11;
+      --green-light: #eaf3de;
+      --amber: #854f0b;
+      --amber-light: #faeeda;
+      --blue: #185fa5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.75;
+      width: 100%;
+      margin: 0;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 4rem;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-brand {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* HERO */
+    .hero-wrap {
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .stat .num {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+    }
+
+    /* SECTIONS */
+    section {
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .section-pad {
+      padding: 4rem 0;
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.5rem;
+    }
+
+    section h2 {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      max-width: 680px;
+    }
+
+    section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 1rem;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* PLANT STATUS */
+    .status-box {
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 560px;
+    }
+
+    .status-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .status-item:last-child {
+      border-bottom: none;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.done {
+      background: var(--green);
+    }
+
+    .dot.next {
+      background: var(--amber);
+    }
+
+    .dot.pending {
+      background: transparent;
+      border: 1.5px solid var(--border);
+    }
+
+    .status-item-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+    }
+
+    .status-item-text strong {
+      font-weight: 500;
+    }
+
+    .status-item-text span {
+      color: var(--text-tertiary);
+    }
+
+    /* UPDATES */
+    .updates {
+      margin-top: 2rem;
+    }
+
+    .update {
+      display: flex;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .update-date {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      min-width: 72px;
+      padding-top: 4px;
+    }
+
+    .update-body h3 {
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .update-body p {
+      font-size: 15px;
+      margin: 0;
+      max-width: none;
+    }
+
+    /* PAY */
+    .pay-bg {
+      background: var(--bg-muted);
+    }
+
+    .pay-methods {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 480px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .pay-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+    }
+
+    .pay-method:last-child {
+      border-bottom: none;
+    }
+
+    .pay-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .pay-method-info {
+      flex: 1;
+    }
+
+    .pay-method-info strong {
+      display: block;
+      font-weight: 500;
+    }
+
+    .pay-method-info span {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .coming-badge {
+      font-size: 11px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--amber);
+      background: var(--amber-light);
+      border-radius: 20px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    /* BOARD */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 2rem;
+    }
+
+    .board-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .board-name {
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+
+    .board-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+    }
+
+    .board-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .board-contacts a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .board-contacts a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-primary);
+      color: #888780;
+      width: 100%;
+    }
+
+    .footer-pad {
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .footer-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #d3d1c7;
+      margin-bottom: 6px;
+    }
+
+    .footer-details {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-right {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+
+      .inner,
+      .nav-inner,
+      .footer-pad {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .footer-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav id="top">
+    <div class="nav-inner">
+      <div class="nav-brand">Helmsburg Regional Sewer District</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#plant">Plant Project</a>
+        <a href="#updates">Updates</a>
+        <a href="#pay">Pay My Bill</a>
+        <a href="#board">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero-wrap" id="about">
+    <div class="inner">
+      <div class="hero">
+        <div class="eyebrow">Helmsburg, Indiana &mdash; Serving our community since 1996</div>
+        <h1>Clean water infrastructure for <em>Helmsburg and beyond.</em></h1>
+        <p class="hero-lead">We're a small, volunteer-run sewer district committed to reliable service and honest
+          communication. A new treatment plant is on the way — and we'll keep you informed every step of the way.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">65</div>
+            <div class="label">Current customers</div>
+          </div>
+          <div class="stat">
+            <div class="num">$6M+</div>
+            <div class="label">Plant investment</div>
+          </div>
+          <div class="stat">
+            <div class="num">14,000</div>
+            <div class="label">Gallons/day capacity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANT PROJECT -->
+  <section id="plant">
+    <div class="inner section-pad">
+      <div class="section-label">Treatment Plant Project</div>
+      <h2>A new system for Helmsburg — funded and moving forward.</h2>
+      <p>Our existing treatment infrastructure has reached the end of its useful life. With funding secured through
+        Indiana's State Revolving Fund (SRF), we're replacing it with a modern modular Aeromod system built specifically
+        for communities our size.</p>
+      <p>The new plant will handle 14,000 gallons per day — right-sized for Helmsburg today, with a clear path to serve
+        Bean Blossom and Lake Lemon area residents in the future.</p>
+      <div class="status-box">
+        <div class="status-header">Project status</div>
+        <div class="status-item">
+          <div class="dot done"></div>
+          <div class="status-item-text"><strong>Funding secured</strong> <span>&mdash; Indiana SRF grant approved</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <div class="dot done"></div>
+          <div class="status-item-text"><strong>Plant design finalized</strong> <span>&mdash; Aeromod modular system
+              selected</span></div>
+        </div>
+        <div class="status-item">
+          <div class="dot next"></div>
+          <div class="status-item-text"><strong>Construction</strong> <span>&mdash; Starting soon</span></div>
+        </div>
+        <div class="status-item">
+          <div class="dot pending"></div>
+          <div class="status-item-text"><strong>Commissioning &amp; go-live</strong> <span>&mdash; Pending
+              construction</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="updates">
+    <div class="inner section-pad">
+      <div class="section-label">Project Updates</div>
+      <h2>What's happening with the plant.</h2>
+      <p>We'll post updates here as construction progresses. No fluff — just the facts on where things stand.</p>
+      <div class="updates">
+        <div class="update">
+          <div class="update-date">Apr 2026</div>
+          <div class="update-body">
+            <h3>SRF funding confirmed — construction coming soon</h3>
+            <p>The State Revolving Fund grant has been finalized. We're working through the final pre-construction steps
+              and will post a groundbreaking date here as soon as it's confirmed.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">2025</div>
+          <div class="update-body">
+            <h3>Plant design revised to modular Aeromod system</h3>
+            <p>After careful review, we updated our design from a 100,000 gallon/day plant to a 14,000 gallon/day
+              modular Aeromod system — a better fit for our community's actual size and long-term growth plans.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAY MY BILL -->
+  <section id="pay" class="pay-bg">
+    <div class="inner section-pad">
+      <div class="section-label">Pay My Bill</div>
+      <h2>Ways to pay your sewer bill.</h2>
+      <p>We currently accept ACH transfers and checks by mail. Online payments are in the works — we'll update this page
+        as soon as that's available.</p>
+      <div class="pay-methods">
+        <div class="pay-method">
+          <div class="pay-icon">&#8651;</div>
+          <div class="pay-method-info">
+            <strong>ACH / bank transfer</strong>
+            <span>Contact us to set up automatic or one-time bank transfer</span>
+          </div>
+        </div>
+        <div class="pay-method">
+          <div class="pay-icon">&#9993;</div>
+          <div class="pay-method-info">
+            <strong>Check by mail</strong>
+            <span>Payable to HRSD &mdash; PO Box 147, Helmsburg, IN 47435</span>
+          </div>
+        </div>
+        <div class="pay-method">
+          <div class="pay-icon">&#128187;</div>
+          <div class="pay-method-info">
+            <strong>Online payments</strong>
+            <span>Coming soon</span>
+          </div>
+          <span class="coming-badge">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board">
+    <div class="inner section-pad">
+      <div class="section-label">Your Board</div>
+      <h2>The people running this district are your neighbors.</h2>
+      <p>HRSD is entirely volunteer-run. We're Helmsburg residents who care about getting this right. Have a question
+        about your bill, service, or the plant project? Don't hesitate to reach out.</p>
+      <div class="board-grid">
+        <div class="board-card">
+          <div class="avatar">AO</div>
+          <div class="board-name">Adrian O'Shea</div>
+          <div class="board-title">President</div>
+          <div class="board-contacts">
+            <a href="tel:8123617049">812.361.7049</a>
+            <a href="mailto:adrianfoshea@yahoo.com">adrianfoshea@yahoo.com</a>
+          </div>
+        </div>
+        <div class="board-card">
+          <div class="avatar">KM</div>
+          <div class="board-name">Kyle Myers</div>
+          <div class="board-title">Vice President / Treasurer</div>
+          <div class="board-contacts">
+            <a href="tel:3177750339">317.775.0339</a>
+            <a href="mailto:kmyers1984@yahoo.com">kmyers1984@yahoo.com</a>
+          </div>
+        </div>
+        <div class="board-card">
+          <div class="avatar">SH</div>
+          <div class="board-name">Sandy Higgins</div>
+          <div class="board-title">Secretary</div>
+          <div class="board-contacts">
+            <a href="tel:8129298031">812.929.8031</a>
+            <a href="mailto:higginsoffice@yahoo.com">higginsoffice@yahoo.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="inner footer-pad">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-name">Helmsburg Regional Sewer District</div>
+          <div class="footer-details">
+            PO Box 147, Helmsburg, IN 47435<br>
+            helmsburgrsd.com
+          </div>
+        </div>
+        <div class="footer-right">
+          Volunteer-run utility district<br>
+          Serving Helmsburg since 1996<br>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
