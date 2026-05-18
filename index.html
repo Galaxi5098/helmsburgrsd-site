@@ -302,6 +302,36 @@
       max-width: none;
     }
 
+    /* CALENDAR */
+    .calendar-wrap {
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+
+    .calendar-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 500px;
+      border: none;
+    }
+
+    .calendar-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .calendar-wrap iframe {
+        height: 400px;
+      }
+    }
+
     /* PAY */
     .pay-bg {
       background: var(--bg-muted);
@@ -521,6 +551,7 @@
         <a href="#about">About</a>
         <a href="#plant">Plant Project</a>
         <a href="#updates">Updates</a>
+        <a href="#calendar">Calendar</a>
         <a href="#pay">Pay My Bill</a>
         <a href="#board">Contact</a>
       </div>
@@ -625,6 +656,19 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar">
+    <div class="inner section-pad">
+      <div class="section-label">Meetings &amp; Events</div>
+      <h2>Board meetings and important dates.</h2>
+      <p>All board meetings are open to the public. Check below for upcoming meeting dates, public hearings, and project milestones.</p>
+      <div class="calendar-wrap">
+        <iframe src="https://calendar.google.com/calendar/embed?src=helmsburgrsd%40gmail.com&ctz=America%2FIndiana%2FIndianapolis" title="HRSD Meeting Calendar"></iframe>
+      </div>
+      <p class="calendar-note">Meetings are typically held at the Brown County Community Church.</p>
     </div>
   </section>
 
