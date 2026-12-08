@@ -268,6 +268,39 @@
       color: var(--text-tertiary);
     }
 
+    /* BUTTON */
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-link:hover {
+      background: var(--bg-muted);
+      border-color: var(--text-tertiary);
+    }
+
+    .btn-link .btn-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .btn-link .btn-arrow {
+      color: var(--text-tertiary);
+      font-size: 13px;
+    }
+
     /* UPDATES */
     .updates {
       margin-top: 2rem;
@@ -329,6 +362,78 @@
     @media (max-width: 640px) {
       .calendar-wrap iframe {
         height: 400px;
+      }
+    }
+
+    /* DOCUMENTS */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 2rem;
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .doc-card:hover {
+      background: var(--bg-muted);
+      border-color: var(--text-tertiary);
+    }
+
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      margin-bottom: 1rem;
+    }
+
+    .doc-card:hover .doc-icon {
+      background: var(--bg-card);
+    }
+
+    .doc-name {
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 5px;
+    }
+
+    .doc-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-tertiary);
+    }
+
+    .docs-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 1.5rem;
+    }
+
+    .docs-note a {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 900px) {
+      .docs-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -531,6 +636,10 @@
         grid-template-columns: 1fr;
       }
 
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+
       .footer-inner {
         flex-direction: column;
       }
@@ -552,6 +661,7 @@
         <a href="#plant">Plant Project</a>
         <a href="#updates">Updates</a>
         <a href="#calendar">Calendar</a>
+        <a href="#documents">Documents</a>
         <a href="#pay">Pay My Bill</a>
         <a href="#board">Contact</a>
       </div>
@@ -616,6 +726,12 @@
               construction</span></div>
         </div>
       </div>
+      <a class="btn-link" href="https://drive.google.com/drive/folders/1gEf3Q04l970Ea1zyGzqNvb-OV5b22M7O?usp=sharing"
+        target="_blank" rel="noopener noreferrer">
+        <span class="btn-icon">&#128193;</span>
+        WWTP Project Files
+        <span class="btn-arrow">&#8599;</span>
+      </a>
     </div>
   </section>
 
@@ -627,10 +743,63 @@
       <p>We'll post updates here as construction progresses. No fluff — just the facts on where things stand.</p>
       <div class="updates">
         <div class="update">
-          <div class="update-date">May 2026</div>
+          <div class="update-date">Nov 2026</div>
           <div class="update-body">
-            <h3>Rates meeting</h3>
-            <p>May 20th at 5:30 pm at the Brown County Community Church, we will have the second reading of our rate ordinance.</p>
+            <h3>Pre-bid meeting</h3>
+            <p>A pre-bid meeting was held on November 20th at 3:00 PM at the Brown County Community Church.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">Oct 2026</div>
+          <div class="update-body">
+            <h3>Revised plans</h3>
+            <p>Lochmueller reworked the plans for the new plant to lower the cost of the build. The board has approved the revised plans.</p>
+            <br>
+            <h3>Bidding</h3>
+            <p>Lochmueller and HRSD will run bid advertisements in the paper on November 4th and November 18th. Bids will be opened at our December 2nd meeting.</p>
+            <br>
+            <h3>Generator</h3>
+            <p>Adrian and Matt Hanlon talked about Cummins potentially giving HRSD a new generator for our plant. Hopefully, more to come.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">Sept 2026</div>
+          <div class="update-body">
+            <h3>County funding</h3>
+            <p>Adrian and Kyle spoke at a series of County Council and County Commissioners meetings to request $175,000 to help us add 10 more customers. Both boards approved the request from the "Sock Factory" money account.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">Aug 2026</div>
+          <div class="update-body">
+            <h3>Meeting</h3>
+            <p>Next meeting is August 5th, at 5:30 PM at the Brown County Community Church.</p>
+            <br>
+            <h3>BCRSD</h3>
+            <p>A request was sent to BCRSD to officially ask for the Bean Blossom territory. On August 26th, we received a denial of our expansion request from BCRSD.</p>
+            <br>
+            <h3>Sewer main extensions</h3>
+            <p>Previous work on the sewer main extensions is complete and came in under budget.</p>
+            <br>
+            <h3>Website</h3>
+            <p>The HRSD website is completed and live.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">July 2026</div>
+          <div class="update-body">
+            <h3>Bidding</h3>
+            <p>Bids received were reviewed at our July meeting and all bids rejected. Revisions to plans are taking place now and a new bidding session will happen.</p>
+            <br>
+            <h3>BC Commissioners</h3>
+            <p>Approved an ordinance that supports the HRSD expansion into the Bean Blossom area. This is only support, we still are trying to work something out with BCRSD to see how we can progress the paused project.</p>
+          </div>
+        </div>
+        <div class="update">
+          <div class="update-date">June 2026</div>
+          <div class="update-body">
+            <h3>Bidding</h3>
+            <p>A bid meeting happened May 6th at 3pm at the Brown County Community Church.</p>
           </div>
         </div>
         <div class="update">
@@ -638,6 +807,9 @@
           <div class="update-body">
             <h3>Bidding</h3>
             <p>A pre-bid meeting is happening May 6th at 3pm at the Brown County Community Church.</p>
+          <br>
+            <h3>Rates meeting</h3>
+            <p>May 20th at 5:30 pm at the Brown County Community Church, we will have the second reading of our rate ordinance. The ordinance was approved and signed. Bills raised from $92.50 to $118/mo, and will be starting on the July bill, per SRF requirements.</p>
           </div>
         </div>
         <div class="update">
@@ -659,7 +831,7 @@
     </div>
   </section>
 
-  <!-- CALENDAR -->
+ <!-- CALENDAR -->
   <section id="calendar">
     <div class="inner section-pad">
       <div class="section-label">Meetings &amp; Events</div>
@@ -669,6 +841,41 @@
         <iframe src="https://calendar.google.com/calendar/embed?src=helmsburgrsd%40gmail.com&ctz=America%2FIndiana%2FIndianapolis" title="HRSD Meeting Calendar"></iframe>
       </div>
       <p class="calendar-note">Meetings are typically held at the Brown County Community Church.</p>
+    </div>
+  </section>
+
+  <!-- DISTRICT DOCUMENTS -->
+  <section id="documents">
+    <div class="inner section-pad">
+      <div class="section-label">District Documents</div>
+      <h2>Our records are open to you.</h2>
+      <p>We believe you should be able to see how your district operates. Ordinances, meeting materials, and financial
+        records are posted here for anyone to review.</p>
+      <div class="docs-grid">
+        <a class="doc-card" href="https://drive.google.com/drive/folders/1Gc679ojhcOS-6_8ouhBxR_2fHF0Bikx0?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <div class="doc-icon">&#128220;</div>
+          <div class="doc-name">Ordinances</div>
+          <div class="doc-desc">Rate ordinances and district ordinances as adopted by the board.</div>
+        </a>
+        <a class="doc-card" href="https://drive.google.com/drive/folders/1OlJcW50h5O34-tQosHZ1Je05hvT6WowX?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <div class="doc-icon">&#128221;</div>
+          <div class="doc-name">Meeting Minutes &amp; Agendas</div>
+          <div class="doc-desc">Approved minutes documenting board discussion and decisions.</div>
+        </a>
+        <a class="doc-card" href="https://drive.google.com/drive/folders/1lxRjZBIEJg7nRZJVCcIxGk92zE3-la3S?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <div class="doc-icon">&#128202;</div>
+          <div class="doc-name">Financial Reports &amp; Audits</div>
+          <div class="doc-desc">Annual financial reports and State Board of Accounts audit results.</div>
+        </a>
+        <a class="doc-card" href="https://drive.google.com/drive/folders/1rmOOqx9b0NHaSJcYoNVcxWbbiC-Yl87z?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <div class="doc-icon">&#127911;</div>
+          <div class="doc-name">Meeting Audio</div>
+          <div class="doc-desc">Audio recordings of board meetings, posted after each session.</div>
+        </a>
+      </div>
+      <p class="docs-note">Looking for something that isn't here? Contact any board member below and we'll get it to
+        you.</p>
+      <p class="docs-note">For public access questions, please email <a href="mailto:helmsburgrsd@gmail.com">helmsburgrsd@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -705,7 +912,7 @@
           <div class="pay-icon">&#128187;</div>
           <div class="pay-method-info">
             <strong>Online payments</strong>
-            <span>Coming soon</span>
+            <span>Future plan</span>
           </div>
           <span class="coming-badge">Coming soon</span>
         </div>
@@ -745,7 +952,7 @@
           <div class="board-title">Secretary</div>
           <div class="board-contacts">
             <a href="tel:8129298031">812.929.8031</a>
-            <a href="mailto:higginsoffice@yahoo.com">jacksontwphigginstrustee@gmail.com</a>
+            <a href="mailto:jacksontwphigginstrustee@gmail.com">jacksontwphigginstrustee@gmail.com</a>
           </div>
         </div>
       </div>
@@ -759,13 +966,14 @@
         <div>
           <div class="footer-name">Helmsburg Regional Sewer District</div>
           <div class="footer-details">
-            PO Box 147, Helmsburg, IN 47435<br>
+            4862 Helmsburg Road, Nashville, IN 47448<br>
             helmsburgrsd.com
           </div>
         </div>
         <div class="footer-right">
           Volunteer-run utility district<br>
           Serving Helmsburg since 1996<br>
+          Webmaster - Adrian O'Shea<br>
         </div>
       </div>
     </div>
